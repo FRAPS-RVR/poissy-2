@@ -195,20 +195,17 @@ html:has(#muscles[open]){overflow:hidden}
 .exploration{text-align:center;margin:0 0 32px}
 .rotation{height:clamp(335px,56svh,570px);overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .rotation:active{cursor:grabbing}
-.mannequin{display:block;width:100%;height:100%;margin:auto;transform-origin:50% 0;transition:transform .43s cubic-bezier(.15,.7,.2,1)}
-.mannequin image{pointer-events:none;transition:filter .25s}
-.mannequin .zones{fill:transparent;pointer-events:all}
-.mannequin [data-zone]{cursor:pointer;outline:none;stroke:transparent;stroke-width:3px;transition:fill .24s}
-.mannequin [data-zone]:focus-visible{stroke:var(--or)}
-.mannequin .zones .elu{fill:#fffdf6de;stroke:#ffffff63;stroke-width:1}
-.tourne .zones{visibility:hidden}
-.active .mannequin image{filter:brightness(.67)}
+.exploration{--hauteur:clamp(335px,56svh,570px)}
+.rotation{position:relative;height:var(--hauteur);isolation:isolate}
+.rotation:focus-visible{outline:2px solid var(--or);outline-offset:3px;border-radius:12px}
+.rotation canvas{width:100%;height:100%;display:block;pointer-events:none}
+.rotation output{position:absolute;inset:43% 0 auto;color:var(--sub);font-size:13px;pointer-events:none}
 .boussole{display:flex;align-items:center;justify-content:center;gap:3px;margin:0 auto 10px}
 .boussole button{color:#bab6b4;font-weight:700;font-size:13px;min-height:38px;min-width:40px;padding:0 12px;border-radius:28px}
 .boussole [aria-pressed=true]{color:var(--or);background:#292727}
 .boussole [data-tour]{font:normal 27px/1 Arial}
 .active .boussole,.active .choix{display:none}
-#zoom{position:relative;margin:clamp(-245px,-25svh,-148px) auto 22px;background:#090909fa;box-shadow:0 8px 26px #0005;border:1px solid #474444;text-align:left;border-radius:18px;padding:0 14px 14px;animation:carteM .35s ease-out}
+#zoom{position:relative;margin:calc(-.345 * var(--hauteur)) auto 22px;background:#090909fa;box-shadow:0 8px 26px #0005;border:1px solid #474444;text-align:left;border-radius:18px;padding:0 14px 14px;will-change:opacity,transform}
 #zoom .entete{background:transparent;position:relative;padding:11px 0}
 #zoom h3{margin:16px 0 10px;font-size:13px;color:var(--sub);letter-spacing:0}
 #zoom .x,.hautM .x,#muscles .x{flex-shrink:0}
@@ -220,21 +217,12 @@ html:has(#muscles[open]){overflow:hidden}
 .mesures summary b{color:var(--ink);font:900 29px/1 Archivo;font-variation-settings:'wdth' 113;letter-spacing:-.05em}
 .mesures p,.insuff{font:500 14px/1.4 Manrope;color:#b9b4b1;margin:10px 0}
 .mesures p b{color:var(--ink)}
-@keyframes carteM{from{opacity:0;transform:translateY(12px)}}
-@media (prefers-reduced-motion:reduce){.mannequin,.mannequin image,.mannequin [data-zone]{transition:none}#zoom{animation:none}}
-.rotation:not(.tourne) .fixe image:first-child,.tourne .net{visibility:hidden}
-.rotation:not(.tourne) .net{filter:brightness(.91)}
-.active .rotation:not(.tourne) .net{filter:brightness(.62)}
 .mesures summary{display:block!important;text-align:right}
 .mesures summary b{margin-right:4px}
 .mesures summary span{margin-left:4px}
 #zoom .entete h2,#muscles .entete h2{font-size:clamp(17px,5.7vw,23px)}
 .bienvenue{background:url(assets/devant.webp) 28% top / auto 100% no-repeat,url(assets/dos.webp) 72% top / auto 100% no-repeat,radial-gradient(ellipse,#66421d88,transparent 71%);height:min(40svh,360px);margin:24px auto}
 #lf{gap:14px}
-.active .mannequin image{opacity:.63}
-.active .rotation:not(.tourne) .net,.active .mannequin image{filter:none}
-.mannequin image{transition:opacity .28s}
-.mannequin .zones .elu{fill:#fffef9e8}
 :root[data-p=sante] #app .top:not(.rh) h1:has(small){font-size:clamp(54px,17vw,80px)!important}
 .macros .jauge>span em{display:block;color:#b9b4b1;font:800 clamp(10px,2.96vw,13px) Archivo;text-transform:uppercase;margin-top:5px}
 .macros .jauge strong:last-child{font-size:14px}
@@ -247,3 +235,6 @@ html:has(#muscles[open]){overflow:hidden}
 #recap .sc{font:900 clamp(55px,17vw,88px)/1 Archivo;letter-spacing:-.06em;text-shadow:none}
 #recap .sc i{font-size:.8em;margin-inline:8px;color:#98724a}
 @media(min-width:650px){.bienvenue{background-position:34% top,66% top,center}}
+#zoom h2 button{font:inherit;letter-spacing:inherit;text-transform:inherit;font-variation-settings:inherit;text-align:left}
+#zoom h2 button span{font:600 .85em Manrope;color:#aaa5a1;vertical-align:3px}
+#zoom{background:#090909ef}

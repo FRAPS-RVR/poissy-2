@@ -1,11 +1,11 @@
 // Portée du dépôt seulement. Aucune réponse du service Google ni photo privée.
 const ROOT = new URL('./', self.location);
 const PREFIX = 'p2-static:' + ROOT.pathname + ':';
-const CACHE = PREFIX + '1';
+const CACHE = PREFIX + '3';
 const page = new URL('index.html', ROOT).href;
 const urls = ['index.html','icone.png','style.css',
   ...['devant.webp','dos.webp','face.webp','profil.webp','grain.webp','repos.webp',
-      'archivo.woff2','manrope.woff2',...Array.from({length:17},(_,i)=>'tour/'+i+'.webp')].map(n=>'assets/'+n)
+      'archivo.woff2','manrope.woff2',...Array.from({length:4},(_,i)=>'tour/poses-'+i+'.webp')].map(n=>'assets/'+n)
 ].map(n=>new URL(n,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
